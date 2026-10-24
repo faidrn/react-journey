@@ -33,4 +33,4 @@ es util para guardar cualquier valor que pueda mutar como un identificador, un e
 * los custom hooks se usan para extraer logica de los componentes
 
 https://www.youtube.com/watch?v=GOEiMwDJ3lc
-55:55
+1:18:12
