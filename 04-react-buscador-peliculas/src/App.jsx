@@ -48,7 +48,7 @@ function App() {
   const debouncedGetMOvies = useCallback(
     debounce(search => {
       getMovies({ search })
-    }, 300) // 500ms de retardo para evitar llamadas innecesarias a la API mientras el usuario escribe
+    }, 300) // 300ms de retardo para evitar llamadas innecesarias a la API mientras el usuario escribe
   ,[])
 
 
