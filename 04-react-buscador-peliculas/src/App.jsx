@@ -1,6 +1,7 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { useMovies } from './hooks/useMovies'
 import { Movies } from './components/Movies'
+import debounce from 'just-debounce-it'
 import './App.css'
 
 
@@ -44,6 +45,13 @@ function App() {
   const { movies, loading, getMovies } = useMovies({ search, sort })
 
 
+  const debouncedGetMOvies = useCallback(
+    debounce(search => {
+      getMovies({ search })
+    }, 300) // 500ms de retardo para evitar llamadas innecesarias a la API mientras el usuario escribe
+  ,[])
+
+
   const handleSubmit = (event) => {
     event.preventDefault()
     
@@ -57,7 +65,7 @@ function App() {
   const handleChange = (event) => {
     const newSearch = event.target.value
     updateSearch(newSearch)
-    getMovies({ search: newSearch })  // Llamamos a getMovies cada vez que el usuario escribe en el input
+    debouncedGetMOvies(newSearch)  // Llamamos a getMovies cada vez que el usuario escribe en el input
   }
 
   
