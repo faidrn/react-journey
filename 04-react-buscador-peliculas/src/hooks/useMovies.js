@@ -1,4 +1,4 @@
-import { useState, useRef, useMemo } from 'react'
+import { useState, useRef, useMemo, useCallback } from 'react'
 import { searchMovies } from '../services/movies'
 
 export function useMovies ({ search, sort }) {
@@ -7,8 +7,7 @@ export function useMovies ({ search, sort }) {
   const [error, setError] = useState(null)
   const previousSearch = useRef(search) // guardamos la búsqueda anterior para evitar llamadas innecesarias a la API
 
-  const getMovies = useMemo(() => {
-    return async ({ search }) => {
+  const getMovies = useCallback(async ({ search }) => {
       if (search === previousSearch.current) return // si la búsqueda es la misma que la anterior, no hacemos nada
 
       try {
@@ -23,17 +22,8 @@ export function useMovies ({ search, sort }) {
       } finally {
         setLoading(false)
       }
-    }
+    
   }, []) 
-
-   /* const getSortedMovies = () => {
-
-     const sortedMovies = sort
-      ? [...movies].sort((a, b) => a.title.localeCompare(b.title)) // ordenamos las películas por título si sort es true
-      : movies
-
-      return sortedMovies
-   } */
 
       const sortedMovies = useMemo(() => {
         return sort

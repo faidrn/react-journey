@@ -55,7 +55,9 @@ function App() {
   }
 
   const handleChange = (event) => {
-    updateSearch(event.target.value)
+    const newSearch = event.target.value
+    updateSearch(newSearch)
+    getMovies({ search: newSearch })  // Llamamos a getMovies cada vez que el usuario escribe en el input
   }
 
   
